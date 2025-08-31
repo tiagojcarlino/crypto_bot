@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Histórico de Configurações</title></head>
+<body>
+<h2>Histórico de Alterações</h2>
+<table border="1">
+    <tr><th>Data</th><th>Variável</th><th>Valor</th></tr>
+    {% for row in changes %}
+    <tr>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="/dashboard">Voltar</a>
+</body>
+</html>

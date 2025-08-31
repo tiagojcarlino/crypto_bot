@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - CryptoBot</title>
+</head>
+<body>
+    <h2>Login</h2>
+    <form method="post">
+        <label>Usuário:</label><br>
+        <input type="text" name="username"><br><br>
+        <label>Senha:</label><br>
+        <input type="password" name="password"><br><br>
+        <input type="submit" value="Entrar">
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+        {% for category, message in messages %}
+          <li><strong>{{ category }}:</strong> {{ message }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+</body>
+</html>

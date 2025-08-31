@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><title>Dashboard</title></head>
+<body>
+<h1>Dashboard - CryptoBot</h1>
+<p>ROI Atual: {{ roi }}%</p>
+<table border="1">
+    <tr><th>Ação</th><th>Preço</th><th>Quantidade</th><th>Data</th></tr>
+    {% for trade in trades %}
+    <tr>
+        <td>{{ trade[1] }}</td>
+        <td>{{ trade[2] }}</td>
+        <td>{{ trade[3] }}</td>
+        <td>{{ trade[4] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<a href="/settings">Configurações</a> | <a href="/history">Histórico</a> | <a href="/logout">Logout</a>
+</body>
+</html>

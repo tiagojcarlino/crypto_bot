@@ -1,0 +1,60 @@
+CryptoBot - Versao 082025.01
+============================================
+ALTERACOES APLICADAS NESTA VERSAO
+============================================
+- Parametros de seguranca adicionados:
+MAX_TRADE_VALUE_USD, MIN_BALANCE_USD,
+TRADING_HOURS, CONFIRMATION_DELAY
+- Parametros de performance para ROI:
+TAKE_PROFIT_TRAIL, RESTART_AFTER_ROI,
+MAX_DAILY_LOSS, STOP_GAIN_PERC, STOP_LOSS_PERC,
+VOLUME_FILTER_MIN
+- Notificacoes configuraveis:
+ENABLE_EMAIL_ALERTS
+ENABLE_WHATSAPP_ALERTS
+- Melhorias gerais:
+Parametros com valores padrao no config.py,
+Comentarios explicativos no .env.example
+============================================
+NOVOS PARAMETROS NO .ENV
+============================================
+ENABLE_EMAIL_ALERTS=true
+ENABLE_WHATSAPP_ALERTS=true
+============================================
+ESTRUTURA DO PROJETO
+============================================
+CryptoBot_v082025.01/
+main.py
+config.py
+.env.example
+requirements.txt
+core/
+dashboard/
+logs/
+tests/
+Para iniciar o bot:
+> python main.py
+Para abrir o dashboard:
+> cd dashboard
+> python app.py
+============================================
+NOTIFICACOES OPCIONAIS
+============================================
+As notificacoes por WhatsApp e e-mail podem ser desativadas com:
+ENABLE_EMAIL_ALERTS=false
+ENABLE_WHATSAPP_ALERTS=false
+============================================
+SUPORTE
+============================================
+Em caso de duvidas ou erros, revise o arquivo logs/bot.log
+
+
+CryptoBot - Versao 082025.02
+Gerado em: 2025-08-02 12:24:53
+
+✅ Melhorias nesta versao:
+- Adicionado painel web protegido com login
+- Autenticacao baseada em .env: WEB_ADMIN_USER / WEB_ADMIN_PASS
+- Rotas protegidas por sessao Flask
+- Paginas: /login, /logout, /settings, /history
+- Registro de alteracoes de configuracoes no banco de dados SQLite

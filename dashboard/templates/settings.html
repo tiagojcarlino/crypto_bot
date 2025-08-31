@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Configurações</title></head>
+<body>
+<h2>Editar Configurações</h2>
+<form method="post">
+    {% for key, value in config.items() %}
+        <label>{{ key }}</label><br>
+        <input type="text" name="{{ key }}" value="{{ value }}"><br><br>
+    {% endfor %}
+    <input type="submit" value="Salvar">
+</form>
+<a href="/dashboard">Voltar</a>
+</body>
+</html>

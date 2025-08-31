@@ -1,0 +1,47 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+class Config:
+    API_KEY = os.getenv("API_KEY")  # Chave da API Binance
+    API_SECRET = os.getenv("API_SECRET")  # Segredo da API Binance
+
+    PAIRS = os.getenv("PAIRS", "BTCUSDT,ETHUSDT").split(",")  # Pares de criptos
+    QUANTITY = float(os.getenv("QUANTITY", 0.001))  # Quantidade fixa por operação
+    TIMEFRAME = os.getenv("TIMEFRAME", "5m")  # Intervalo de candles
+
+    STOP_LOSS = float(os.getenv("STOP_LOSS", -2.0))  # Stop loss %
+    TAKE_PROFIT = float(os.getenv("TAKE_PROFIT", 3.0))  # Take profit %
+    STOP_LOSS_MARGIN = float(os.getenv("STOP_LOSS_MARGIN", 0.25))  # Margem do stop loss
+    STOP_GAIN_MARGIN = float(os.getenv("STOP_GAIN_MARGIN", 0.25))  # Margem do stop gain
+
+    SMA_SHORT = int(os.getenv("SMA_SHORT", 7))  # Período da média móvel curta
+    SMA_LONG = int(os.getenv("SMA_LONG", 25))  # Período da média móvel longa
+    RSI_PERIOD = int(os.getenv("RSI_PERIOD", 14))  # Período do RSI
+    RSI_OVERBOUGHT = int(os.getenv("RSI_OVERBOUGHT", 70))
+    RSI_OVERSOLD = int(os.getenv("RSI_OVERSOLD", 30))
+    MACD_FAST = int(os.getenv("MACD_FAST", 8))
+    MACD_SLOW = int(os.getenv("MACD_SLOW", 21))
+    MACD_SIGNAL = int(os.getenv("MACD_SIGNAL", 5))
+
+    MAX_DAILY_ASSETS = int(os.getenv("MAX_DAILY_ASSETS", 4))  # Máx. ativos por dia
+    DAILY_TARGET_ROI = float(os.getenv("DAILY_TARGET_ROI", 5.0))  # Meta de ROI diário (%)
+    RESTART_AFTER_ROI = os.getenv("RESTART_AFTER_ROI", "False") == "True"  # Reinicia após ROI?
+    MAX_LOSS_AFTER_RESTART = float(os.getenv("MAX_LOSS_AFTER_RESTART", 1.5))  # Perca máxima após reinício
+
+    CLOSE_HOUR = int(os.getenv("CLOSE_HOUR", 23))  # Hora de encerramento das operações
+    CLOSE_MARGIN_MINUTES = int(os.getenv("CLOSE_MARGIN_MINUTES", 10))  # Margem antes da hora final
+
+    ALERTS_ENABLED = os.getenv("ALERTS_ENABLED", "True") == "True"  # Ativa envio de alertas
+
+    SMTP_SERVER = os.getenv("SMTP_SERVER")
+    SMTP_PORT = int(os.getenv("SMTP_PORT", 587))
+    EMAIL_USER = os.getenv("EMAIL_USER")
+    EMAIL_PASS = os.getenv("EMAIL_PASS")
+    EMAIL_TO = os.getenv("EMAIL_TO")
+
+    TWILIO_SID = os.getenv("TWILIO_SID")
+    TWILIO_TOKEN = os.getenv("TWILIO_TOKEN")
+    TWILIO_WHATSAPP = os.getenv("TWILIO_WHATSAPP")
+    WHATSAPP_TO = os.getenv("WHATSAPP_TO")

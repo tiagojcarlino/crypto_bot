@@ -1,0 +1,10 @@
+
+CryptoBot - Versao 082025.02
+Gerado em: 2025-08-02 12:24:53
+
+✅ Melhorias nesta versao:
+- Adicionado painel web protegido com login
+- Autenticacao baseada em .env: WEB_ADMIN_USER / WEB_ADMIN_PASS
+- Rotas protegidas por sessao Flask
+- Paginas: /login, /logout, /settings, /history
+- Registro de alteracoes de configuracoes no banco de dados SQLite

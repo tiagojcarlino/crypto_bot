@@ -1,0 +1,9 @@
+python-binance
+pandas
+python-dotenv
+flask
+twilio
+requests
+schedule
+plotly
+matplotlib

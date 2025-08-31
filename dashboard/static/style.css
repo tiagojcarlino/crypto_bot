@@ -1,0 +1,49 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #222;
+    color: white;
+}
+
+h1, h2 {
+    color: #222;
+}
+
+.flashes li.success {
+    color: green;
+}
+
+.flashes li.error {
+    color: red;
+}
+
+a {
+    text-decoration: none;
+    color: #0a58ca;
+}
+
+input, select, button {
+    padding: 6px;
+    margin-top: 5px;
+    display: block;
+    margin-bottom: 10px;
+    width: 300px;
+}

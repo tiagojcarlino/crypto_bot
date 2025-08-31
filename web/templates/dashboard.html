@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CryptoBot - Relatório de Desempenho</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Relatório de Desempenho</h1>
+    <h2>Resumo Geral</h2>
+    <p>Total de Trades: {{ total_trades }}</p>
+    <p>Lucro Total: ${{ lucro_total }}</p>
+    <p>Perda Total: ${{ perda_total }}</p>
+    <p>ROI Diário: {{ roi_diario }}%</p>
+
+    <h2>Gráfico de ROI Diário</h2>
+    <canvas id="graficoROI" width="600" height="300"></canvas>
+
+    <script>
+        const ctx = document.getElementById('graficoROI').getContext('2d');
+        const grafico = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ datas }},
+                datasets: [{
+                    label: 'ROI Diário (%)',
+                    data: {{ rois }},
+                    borderWidth: 2,
+                    borderColor: 'green',
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+
+    <h2>Últimos Trades</h2>
+    <a href="/export/csv" target="_blank">📥 Exportar CSV</a> |
+    <a href="/export/pdf" target="_blank">🖨️ Exportar PDF</a>
+
+    <table border="1">
+        <tr>
+            <th>Par</th><th>Tipo</th><th>Preço</th><th>Qtd</th><th>Resultado</th><th>Data</th>
+        </tr>
+        {% for t in ultimos_trades %}
+        <tr>
+            <td>{{ t['symbol'] }}</td>
+            <td>{{ t['tipo'] }}</td>
+            <td>{{ t['preco'] }}</td>
+            <td>{{ t['quantidade'] }}</td>
+            <td>{{ t['resultado'] }}</td>
+            <td>{{ t['data'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,145 @@
+==============================
+GUIA DETALHADO - CryptoBot v082025.02
+==============================
+
+Este guia explica detalhadamente:
+1. Como configurar o CryptoBot (.env, APIs, painel web)
+2. Como rodar e operar o bot
+3. O que cada parâmetro faz
+4. O que é necessário em cada serviço externo (Binance, E-mail, Twilio)
+
+------------------------------
+1. PRÉ-REQUISITOS
+------------------------------
+- Python 3.8 ou superior
+- Instalar dependências:
+    pip install -r requirements.txt
+
+------------------------------
+2. CONFIGURAÇÃO DO .ENV
+------------------------------
+Edite o arquivo `.env` com os seguintes dados:
+
+>> API Binance
+API_KEY=            # Sua API key da Binance (modo real ou testnet)
+API_SECRET=         # Sua API secret
+
+>> Operações e estratégia
+PAIRS=BTCUSDT,ETHUSDT          # Pares de criptomoedas
+QUANTITY=0.001                 # Quantidade por ordem
+TIMEFRAME=5m                  # Intervalo dos candles
+STOP_LOSS=-2.0                # Stop Loss (%)
+TAKE_PROFIT=3.0               # Take Profit (%)
+TAKE_PROFIT_TRAIL=1.5         # Trailing stop (%)
+STOP_LOSS_MARGIN=0.75         # Margem de venda antes do stop
+STOP_GAIN_MARGIN=0.25         # Margem de venda antes do gain
+SMA_SHORT=7                   # Média móvel curta
+SMA_LONG=25                   # Média móvel longa
+RSI_PERIOD=14                 # Indicador RSI
+RSI_OVERBOUGHT=70             # Limite sobrecompra
+RSI_OVERSOLD=30               # Limite sobrevenda
+MACD_FAST=8                   # MACD rápido
+MACD_SLOW=21                  # MACD lento
+MACD_SIGNAL=5                 # MACD sinal
+
+>> Limites de risco
+APORTE_DIARIO=100.0
+USO_APORTE_PERC=10.0
+MAX_TRADE_VALUE_USD=50.0
+MIN_BALANCE_USD=20.0
+VOLUME_FILTER_MIN=100000.0
+ROI_DIARIO=5.0
+REINICIAR_APOS_ROI=False
+MAX_PERDA_APOS_REINICIO=1.5
+
+>> Horário e encerramento
+TRADING_HOURS=09:00-23:30
+CLOSE_HOUR=23:50
+CLOSE_MARGIN_MINUTES=10
+CONFIRMATION_DELAY=3
+
+>> Alertas e notificações
+ALERTS_ENABLED=True
+ENABLE_EMAIL_ALERTS=True
+ENABLE_WHATSAPP_ALERTS=True
+
+>> Painel Web
+WEB_ADMIN_USER=admin
+WEB_ADMIN_PASS=senha123
+
+>> E-mail (SMTP)
+SMTP_SERVER=smtp.gmail.com
+SMTP_PORT=587
+EMAIL_USER=suaconta@gmail.com
+EMAIL_PASS=senha_app_smtp
+EMAIL_TO=destino@exemplo.com
+
+>> WhatsApp (Twilio)
+TWILIO_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TWILIO_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TWILIO_WHATSAPP=whatsapp:+14155238886
+WHATSAPP_TO=whatsapp:+55SEUNUMERO
+
+------------------------------
+3. CONFIGURANDO AS APIs EXTERNAS
+------------------------------
+
+>> BINANCE API
+- Crie conta na Binance
+- Vá em [API Management]
+- Crie uma nova API Key
+- Copie a API KEY e SECRET para o .env
+- Se usar testnet, aponte o client para o endpoint testnet manualmente
+
+>> SMTP Gmail
+- Habilite autenticação em 2 fatores
+- Crie "senha de app"
+- Use nos campos EMAIL_USER e EMAIL_PASS
+
+>> Twilio
+- Crie conta em https://www.twilio.com/
+- Pegue SID, TOKEN e número Twilio WhatsApp
+- Valide seu número (WHATSAPP_TO) na conta
+
+------------------------------
+4. INICIANDO O BOT
+------------------------------
+1. Terminal:
+    > python main.py
+
+2. Logs em tempo real:
+    - São salvos em logs/bot.log
+    - Também geram bot.db com trades
+
+3. Condições de parada automática:
+    - ROI diário atingido → para ou reinicia
+    - Perca máxima após reinício → para
+    - Encerramento por hora (CLOSE_HOUR)
+
+------------------------------
+5. USANDO O PAINEL WEB
+------------------------------
+1. Iniciar:
+    > cd dashboard
+    > python app.py
+
+2. Acesse no navegador:
+    http://localhost:5000/login
+
+3. Login com:
+    Usuário: WEB_ADMIN_USER
+    Senha:   WEB_ADMIN_PASS
+
+4. Funções:
+    - Dashboard: Visualiza últimos trades e ROI
+    - Settings: Edita configs do .env direto no navegador
+    - History: Ver histórico de alterações
+    - Logout: Finaliza a sessão
+
+------------------------------
+6. CONSELHOS FINAIS
+------------------------------
+✅ Use VPS para rodar 24h
+✅ Monitore painel e alertas
+✅ Teste com capital pequeno inicialmente
+✅ Backup regular do .env e bot.db
